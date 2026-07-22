@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập / Đăng Ký</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login/login.css') }}">
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- ===== FORM ĐĂNG KÝ ===== -->
+    <div class="form-container sign-up-container">
+        <form action="/register" method="POST" id="registerForm">
+            <h1>Đăng Ký</h1>
+
+            <!-- HIỂN THỊ THÔNG BÁO LỖI ĐĂNG KÝ -->
+            {% with messages = get_flashed_messages(category_filter=['register_error', 'error_forgot']) %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p style="color: red; font-size: 14px; margin: 5px 0;">{{ message }}</p>
+                    {% endfor %}
+                    <script>
+                        window.addEventListener('DOMContentLoaded', (event) => {
+                            document.getElementById('container').classList.add("right-panel-active");
+                        });
+                    </script>
+                {% endif %}
+            {% endwith %}
+
+            <input type="text" id="name-checkup" name="username" placeholder="Tên đăng nhập" required>
+
+            <input type="email" id="email-checkup" name="email" placeholder="Email" required>
+
+            <!-- Mật khẩu -->
+            <input type="password" id="password" name="password" placeholder="Mật khẩu" required>
+
+            <!-- Xác nhận mật khẩu -->
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+
+            <!-- Chọn chức vụ (PHẢI LÀ SỐ ĐỂ KHỚP DB) -->
+            <select name="role" id="role-signup" required
+                    style="width:100%; padding:12px 15px; margin:8px 0; border:1px solid #ddd; border-radius:6px;">
+                <option value="" disabled selected>-- Chọn chức vụ --</option>
+                <option value="1">Học Sinh</option>
+                <option value="2">Sinh Viên</option>
+                <!-- <option value="3">Admin</option> -->
+                <option value="4">Người đi làm</option>
+            </select>
+
+            <!-- Thông báo lỗi -->
+            <p id="errorMessage" style="color:red; font-size:14px; display:none;"></p>
+
+            <button type="submit">Đăng Ký</button>
+        </form>
+    </div>
+
+    <!-- ===== FORM ĐĂNG NHẬP ===== -->
+    <div class="form-container sign-in-container">
+        <form action="/login" method="POST">
+            <h1>Đăng Nhập</h1>
+            <!-- HIỂN THỊ THÔNG BÁO FLASH -->
+            {% with messages = get_flashed_messages(category_filter=['login_error', 'logout_success', 'success_forgot']) %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p style="color: red; font-size: 14px; margin: 5px 0;">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <input type="email" id="email-login" name="email" placeholder="Email" required>
+            <input type="password" id="password-login" name="password" placeholder="Mật khẩu" required>
+
+            <div style="text-align: right; margin-top: 10px;">
+                <a href="{{ url_for('forgot_password') }}">Quên mật khẩu?</a>
+            </div>
+            <br>
+
+            <button type="submit">Đăng Nhập</button>
+        </form>
+    </div>
+
+    <!-- HIỆU ỨNG TRƯỢT -->
+    <div class="overlay-container">
+        <div class="overlay">
+
+            <div class="overlay-panel overlay-left">
+                <h1>Chào mừng trở lại!</h1>
+                <p>Bạn đã có tài khoản? Hãy đăng nhập!</p>
+                <button class="ghost" id="signIn">Đăng Nhập</button>
+            </div>
+
+            <div class="overlay-panel overlay-right">
+                <h1>Xin chào!</h1>
+                <p>Bạn chưa có tài khoản? Nhấn đăng ký nhé!</p>
+                <button class="ghost" id="signUp">Đăng Ký</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='login/login.js') }}"></script>
+
+</body>
+</html>

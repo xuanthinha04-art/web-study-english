@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Từ Vựng - {{ chude.ten_chude }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_topic/style.css') }}">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .header-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+        .header-actions a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .header-actions a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>{{ chude.ten_chude }}</h1>
+            <div class="header-subtitle">Cấp độ: {{ chude.cap_do }}</div>
+        </div>
+        <div class="header-actions">
+            <a href="{{ url_for('admin_page', section='vocabulary') }}">← Quay lại</a>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('add_vocab_to_topic', chude_id=chude.ma_chude) }}" id="vocabForm">
+        <div class="container">
+            <div id="vocabContainer"></div>
+
+            <button type="button" class="add-card-button" onclick="addNewCard()">+ Thêm thẻ</button>
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit" class="btn" style="padding: 12px 30px; font-size: 16px;">Lưu Từ Vựng</button>
+                <a href="{{ url_for('admin_page', section='vocabulary') }}" style="margin-left: 10px; padding: 12px 30px; background: #ccc; color: #333; text-decoration: none; border-radius: 5px; display: inline-block;">Hủy</a>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        let cardCount = 0;
+
+        function addNewCard() {
+            cardCount++;
+            const container = document.getElementById('vocabContainer');
+            const card = document.createElement('div');
+            card.classList.add('flashcard-group');
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="card-number">${cardCount}</span>
+                    <div class="card-actions">
+                        <span class="action-icon" onclick="deleteCard(this)">✕</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="input-field term-field">
+                        <input type="text" name="term_${cardCount}" placeholder="THUẬT NGỮ" required>
+                    </div>
+                    <div class="input-field definition-field">
+                        <input type="text" name="definition_${cardCount}" placeholder="ĐỊNH NGHĨA" required>
+                    </div>
+                    <div class="input-field example-field">
+                        <input type="text" name="example_${cardCount}" placeholder="VÍ DỤ (tùy chọn)">
+                    </div>
+                    <div class="image-upload">
+                        <div class="image-icon"></div>
+                        <span class="image-text">Hình ảnh (tùy chọn)</span>
+                    </div>
+                    
+                </div>
+            `;
+            container.appendChild(card);
+        }
+
+        function deleteCard(element) {
+            element.closest('.flashcard-group').remove();
+        }
+
+        // Thêm 2 thẻ mặc định khi trang tải
+        window.addEventListener('load', function() {
+            addNewCard();
+            addNewCard();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study English</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='nguoihoc/student.css') }}">
+</head>
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Study English</div>
+        <ul>
+            <li><a href="#" class="active">Trang Chủ</a></li>
+
+            <li><a href="{{ url_for('student_create_topic') }}" 
+                id="createTopicBtn">Tạo chủ đề</a></li>
+
+            <li><a href="#">Thư Viện</a></li>
+            
+            <li><a href="#">Tiến Độ</a></li>
+        </ul>
+        <div class="student-info">
+            <div class="user-info">
+                <span>Chào: 
+                    <b>{{ session.get('username', 'Người dùng') }}</b>
+                </span>
+            </div>
+            <!-- Thay thế ảnh tĩnh bằng placeholder hoặc ảnh đại diện -->
+            <img src="https://placehold.co/50x50/3498db/ffffff?text={{ session.get('username', 'User')|e|first }}" 
+                 alt="Avatar"
+                 style="border-radius: 50%; object-fit: cover; margin-right: 10px;">
+            <a href="{{ url_for('logout') }}" class="btn">Đăng Xuất</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+            <!-- HIỂN THỊ THÔNG BÁO FLASH -->
+            {% with messages = get_flashed_messages(category_filter=['success_user', 'add_vocab_success', 'error']) %}
+                {% if messages %}
+                    <div id="toast-container message-success-user" >
+                        {% for message in messages %}
+                            <div class="toast-msg" style="background-color: #28a745; color: white; padding: 15px 25px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 0; transform: translateX(50px); transition: all 0.5s ease; display: flex; align-items: center;">
+                                <span style="margin-right: 10px; font-size: 20px;">✓</span> {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <script>
+                        window.addEventListener('DOMContentLoaded', () => {
+                            const toasts = document.querySelectorAll('.toast-msg');
+                            toasts.forEach((toast, index) => {
+                                setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateX(0)'; }, 100 + (index * 100)); // Hiện lên
+                                setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(50px)'; }, 3000 + (index * 100)); // Bắt đầu ẩn sau 3s
+                                setTimeout(() => { toast.remove(); }, 3500 + (index * 100)); // Xóa khỏi DOM sau khi ẩn
+                            });
+                        });
+                    </script>
+                {% endif %}
+            {% endwith %}
+        <h1>Học Từ Vựng Dễ Dàng</h1>
+        <p>Tạo bộ thẻ ghi nhớ, ôn luyện, kiểm tra và theo dõi tiến độ học tập</p>
+    </section>
+    
+        <!-- TOPIC LIST -->
+    <section class="topic-section">
+        <h2>Các chủ đề của bạn</h2>
+
+        <div class="topic-list">
+            {% if user_topics %}
+                {% for topic in user_topics %}
+                    <div class="topic-card">
+                        <h3>{{ topic.ten_chude }}</h3>
+                        <p>{{ topic.so_tu }} thẻ</p>
+                        <a href="{{ url_for('student_chude', chude_id=topic.ma_chude) }}"><button class="btn">Xem chủ đề</button></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Bạn chưa có chủ đề nào. Hãy tạo chủ đề mới!</p>
+            {% endif %}
+        </div>
+    </section>  
+
+    <!-- FLASHCARD PREVIEW -->
+    <section class="flashcards-section">
+        <h2>Nội dung mới lạ</h2>
+
+        <div class="card-container">
+            {% if topics %}
+                {% for t in topics %}
+                    <div class="flashcard">
+                        <h3>{{ t.ten_chude }}</h3>
+                        <p>{{ t.so_tu }} thẻ</p>
+                        <a href="{{ url_for('student_chude', chude_id=t.ma_chude) }}"><button class="btn">Xem bộ thẻ</button></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Không có bộ thẻ nổi bật nào.</p>
+            {% endif %}
+        </div>
+    </section>
+
+        <!-- FLASHCARD PREVIEW -->
+    <section class="flashcards-section">
+        <h2>TOEIC Listening and Reading</h2>
+
+        <div class="card-container">
+            {% if topics %}
+                {% for t in topics %}
+                    <div class="flashcard">
+                        <h3>{{ t.ten_chude }}</h3>
+                        <p>{{ t.so_tu }} thẻ</p>
+                        <a href="{{ url_for('student_chude', chude_id=t.ma_chude) }}"><button class="btn">Xem bộ thẻ</button></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Không có bộ thẻ nổi bật nào.</p>
+            {% endif %}
+        </div>
+    </section>
+
+            <!-- FLASHCARD PREVIEW -->
+    <section class="flashcards-section">
+        <h2>TOEIC WRITING</h2>
+
+        <div class="card-container">
+            {% if topics %}
+                {% for t in topics %}
+                    <div class="flashcard">
+                        <h3>{{ t.ten_chude }}</h3>
+                        <p>{{ t.so_tu }} thẻ</p>
+                        <a href="{{ url_for('student_chude', chude_id=t.ma_chude) }}"><button class="btn">Xem bộ thẻ</button></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Không có bộ thẻ nổi bật nào.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- FLASHCARD PREVIEW -->
+    <section class="flashcards-section">
+        <h2>Bộ thẻ nổi bật</h2>
+
+        <div class="card-container">
+            {% if topics %}
+                {% for t in topics %}
+                    <div class="flashcard">
+                        <h3>{{ t.ten_chude }}</h3>
+                        <p>{{ t.so_tu }} thẻ</p>
+                        <a href="{{ url_for('student_chude', chude_id=t.ma_chude) }}"><button class="btn">Xem bộ thẻ</button></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Không có bộ thẻ nổi bật nào.</p>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <!-- SUBSCRIPTION PLANS SECTION -->
+    <section class="plans-section">
+        <h2>Chọn Gói Đăng Ký Phù Hợp</h2>
+        <p class="plans-subtitle">Nâng cấp tài khoản để trải nghiệm tất cả tính năng</p>
+        
+        <div class="plans-container">
+            <!-- FREE PLAN -->
+            <div class="plan-card free-plan">
+                <div class="plan-header">
+                    <h3>Free</h3>
+                    <p class="plan-price">Miễn Phí</p>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ Tạo và sửa đổi flashcards cơ bản</li>
+                    <li>✓ Chế độ học không bị gián đoạn</li>
+                    <li>✓ Gợi ý học với AI (max 50 lệnh)</li>
+                </ul>
+                <button class="plan-btn free-btn">Sử Dụng Miễn Phí</button>
+            </div>
+
+            <!-- PLUS PLAN -->
+            <div class="plan-card plus-plan popular">
+                <div class="popular-badge">Phổ Biến Nhất</div>
+                <div class="plan-header">
+                    <h3>Plus</h3>
+                    <p class="plan-price">99.000đ<span>/tháng</span></p>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ Truy cập không giới hạn</li>
+                    <li>✓ Gợi ý học và tạo bài kiểm tra với AI (max 150 lệnh)</li>
+                    <li>✓ Hỗ trợ học tập và các bài kiểm tra</li>
+                    <li>✓ Loại bỏ quảng cáo</li>
+                    <li>✓ Chế độ học không bị gián đoạn</li>
+                </ul>
+                <button class="plan-btn plus-btn">Nâng Cấp Lên Plus</button>
+            </div>
+
+            <!-- VIP PLAN -->
+            <div class="plan-card vip-plan">
+                <div class="plan-header">
+                    <h3>VIP</h3>
+                    <p class="plan-price">199.000đ<span>/tháng</span></p>
+                </div>
+                <ul class="plan-features">
+                    <li>✓ Tất cả tính năng của Plus</li>
+                    <li>✓ Tải ảnh lên các phần học</li>
+                    <li>✓ Ưu tiên hỗ trợ 24/7</li>
+                    <li>✓ Báo cáo tiến độ nâng cao</li>
+                    <li>✓ Phân tích chi tiết học tập</li>
+                </ul>
+                <button class="plan-btn vip-btn">Nâng Cấp Lên VIP</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Study English App © 2025 | StudyEnglish</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='nguoihoc/student.js') }}"></script>
+</body>
+</html>

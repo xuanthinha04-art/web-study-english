@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết chủ đề</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='nguoihoc/student.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Study English</div>
+        <ul>
+            <li><a href="{{ url_for('student_page') }}">Trang Chủ</a></li>
+        </ul>
+        <div class="student-info">
+            <div class="user-info">
+                <span>Chào: <b>{{ session.get('username', 'Người dùng') }}</b></span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn">Đăng Xuất</a>
+        </div>
+    </nav>
+
+    <section class="topic-detail-section">
+        <h2 class="topic-title">Chủ đề: {{ chude.ten_chude if chude else 'Không xác định' }}</h2>
+        <p style="margin-bottom: 15px; color: #555;">Người tạo: <strong>{{ chude.ten_nguoi_tao | default('Admin') }}</strong></p>
+        <p class="topic-count">Tổng: {{ (words|length) if words else 0 }} từ vựng</p>
+
+
+
+        {% if words and words|length > 0 %}
+            <table class="topic-table">
+                <thead>
+                    <tr class="topic-table-head">
+                        <th>Từ</th>
+                        <th>Nghĩa</th>
+                        <th>Ví dụ</th>
+                        <th>Ảnh minh họa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in words %}
+                        <tr>
+                            <td>{{ w.tu_vung if w.get('tu_vung') else w.get('word', '') }}</td>
+                            <td>{{ w.nghia if w.get('nghia') else w.get('meaning', '') }}</td>
+                            <td>{{ w.vi_du if w.get('vi_du') else w.get('example', '') }}</td>
+                            <td></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Chưa có từ vựng trong chủ đề này.</p>
+        {% endif %}
+
+        <p class="back-wrap"><a href="{{ url_for('student_page') }}" class="btn back-btn">Quay lại</a></p>
+        <br>
+        <a href="{{ url_for('student_add_vocab', chude_id=chude.ma_chude) }}" class="btn" style="text-decoration: none;">+ Thêm thẻ mới</a>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="quiz-section">
+        <h2>Ôn luyện bằng Quiz</h2>
+
+        <div class="quiz-container">
+            <div class="quiz-box">
+                <h3>Ôn luyện với flashcards</h3><br>
+                <a href="{{ url_for('study_flashcard', chude_id=chude.ma_chude) }}" class="btn">Bắt đầu</a>
+            </div>
+
+            <div class="quiz-box">
+                <h3>Luyện trắc nghiệm</h3><br>
+                <a href="{{ url_for('study_quiz', chude_id=chude.ma_chude) }}" class="btn">Làm bài</a>
+            </div>
+
+            <div class="quiz-box">
+                <h3>Ghép nghĩa</h3>
+                <button class="btn">Bắt đầu</button>
+            </div>
+
+            <div class="quiz-box">
+                <h3>Viết từ</h3>
+                <button class="btn">Bắt đầu</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Study English App © 2025</p>
+    </footer>
+</body>
+</html>

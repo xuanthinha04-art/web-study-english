@@ -1,0 +1,53 @@
+<script>
+        // Biến đếm để định danh các thẻ (Card)
+        let cardCount = 0;
+
+        // Hàm tạo một khối nhập liệu mới
+        function addNewCard() {
+            cardCount++; // Tăng số thứ tự thẻ lên 1
+            const container = document.getElementById('vocabContainer');
+            
+            // Tạo một thẻ div mới làm khung cho thẻ từ vựng
+            const card = document.createElement('div');
+            card.classList.add('flashcard-group'); // Thêm class CSS
+            
+            // Chèn mã HTML vào bên trong thẻ vừa tạo bằng Template Literals
+            // Chú ý: Các thuộc tính 'name' của input được đánh số (term_1, term_2...) để Server dễ phân biệt
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="card-number">${cardCount}</span> <div class="card-actions">
+                        <span class="action-icon" onclick="deleteCard(this)">✕</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="input-field term-field">
+                        <input type="text" name="term_${cardCount}" placeholder="THUẬT NGỮ" required>
+                    </div>
+                    <div class="input-field definition-field">
+                        <input type="text" name="definition_${cardCount}" placeholder="ĐỊNH NGHĨA" required>
+                    </div>
+                    <div class="input-field example-field">
+                        <input type="text" name="example_${cardCount}" placeholder="VÍ DỤ (tùy chọn)">
+                    </div>
+                    <div class="image-upload">
+                        <div class="image-icon"></div>
+                        <span class="image-text">Hình ảnh (tùy chọn)</span>
+                    </div>
+                </div>
+            `;
+            // Đưa thẻ vừa tạo vào trong container hiển thị trên màn hình
+            container.appendChild(card);
+        }
+
+        // Hàm xóa thẻ khi bấm nút ✕
+        function deleteCard(element) {
+            // Tìm phần tử cha gần nhất có class 'flashcard-group' và xóa nó khỏi DOM
+            element.closest('.flashcard-group').remove();
+        }
+
+        // Sự kiện: Khi trang web vừa tải xong, tự động tạo sẵn 2 thẻ trống
+        window.addEventListener('load', function() {
+            addNewCard();
+            addNewCard();
+        });
+    </script>

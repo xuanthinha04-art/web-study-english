@@ -1,0 +1,174 @@
+body {
+    /* Phông nền màu trắng xám */
+    background-color: #f4f4f6; 
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Để nội dung bắt đầu từ phía trên */
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px; /* Giới hạn chiều rộng tối đa */
+}
+
+/* Kiểu dáng cho mỗi nhóm thẻ (Flashcard) */
+.flashcard-group {
+    background-color: #79c476; /* Màu nền xanh đậm tương tự như ảnh */
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white; /* Màu chữ trắng */
+}
+
+/* Phần tiêu đề của thẻ (số thứ tự và hành động) */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #4a506a; /* Đường kẻ phân cách */
+    margin-bottom: 15px;
+}
+
+.card-number {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.card-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2em;
+}
+
+.action-icon {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.action-icon:hover {
+    opacity: 1;
+}
+
+.delete-icon {
+    font-size: 0.9em; /* Làm biểu tượng thùng rác nhỏ lại */
+}
+
+/* Phần nội dung chính của thẻ */
+.card-content {
+    display: flex;
+    align-items: flex-end; /* Căn chỉnh các trường input và nút ảnh */
+    gap: 20px;
+}
+
+/* Trường nhập liệu chung */
+.input-field {
+    flex: 1;
+    position: relative;
+    padding-top: 20px; /* Khoảng trống cho nhãn */
+}
+
+.input-field input {
+    width: 100%;
+    padding: 10px 10px 5px 10px;
+    background-color: #79c476; /* Nền input tối hơn */
+    border: 1px solid #2f8d26; /* Viền trắng/xám nhẹ */
+    border-radius: 4px;
+    color: white;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Nhãn (Label) cho trường nhập liệu */
+.input-field label {
+    position: absolute;
+    bottom: 5px; /* Vị trí nhãn bên dưới input */
+    left: 10px;
+    font-size: 0.75em;
+    color: #121213; /* Màu chữ nhãn xám nhẹ */
+    pointer-events: none; /* Không cho phép nhãn chặn click vào input */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Khung tải ảnh */
+.image-upload {
+    width: 80px; /* Chiều rộng cố định cho khung ảnh */
+    height: 50px; /* Chiều cao cố định */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed #3ee647; /* Viền đứt nét */
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 5px;
+    transition: background-color 0.2s;
+    text-align: center;
+    margin-bottom: 1px; /* Căn chỉnh với input */
+}
+
+.image-upload:hover {
+    background-color: #42a071;
+}
+
+.image-icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.image-text {
+    font-size: 0.65em;
+    margin-top: 2px;
+}
+
+/* Nút Thêm Thẻ */
+.add-card-button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 30px;
+    background-color: #54c47a; /* Màu nền xanh đậm tương tự thẻ */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.add-card-button:hover {
+    background-color: #4a506a;
+}
+
+.add-card-button:active {
+    transform: scale(0.98);
+}
+
+/*Trang */
+
+/* Responsive cơ bản */
+@media (max-width: 600px) {
+    .card-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-field {
+        margin-bottom: 10px;
+    }
+    
+    .image-upload {
+        width: 100%;
+        height: 50px;
+        flex-direction: row;
+        gap: 10px;
+    }
+}

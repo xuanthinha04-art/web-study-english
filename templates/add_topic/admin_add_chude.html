@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Chủ Đề - Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        button,
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        button[type="submit"] {
+            background-color: #667eea;
+            color: white;
+            flex: 1;
+        }
+        button[type="submit"]:hover {
+            background-color: #5568d3;
+        }
+        .btn-cancel {
+            background-color: #ccc;
+            color: #333;
+            flex: 1;
+        }
+        .btn-cancel:hover {
+            background-color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tạo Chủ Đề Mới</h1>
+        <form method="POST" action="{{ url_for('add_chude') }}">
+            <div class="form-group">
+                <label for="ten_chude">Tên chủ đề:</label>
+                <input type="text" id="ten_chude" name="ten_chude" placeholder="Nhập tên chủ đề" required>
+                <input type="text" id="mo_ta" name="mo_ta" placeholder="Nhập mô tả" required>
+          </div>
+            
+            <div class="form-group">
+                <label for="cap_do">Cấp độ:</label>
+                <select id="cap_do" name="cap_do" required>
+                    <option value="Sơ cấp">Sơ cấp</option>
+                    <option value="Trung bình">Trung bình</option>
+                    <option value="Nâng cao">Nâng cao</option>
+                </select>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit">Tạo Chủ Đề</button>
+                <a href="{{ url_for('admin_page', section='vocabulary') }}" class="btn btn-cancel">Hủy</a>
+
+                {% with messages = get_flashed_messages(category_filter=['error_add_topic', 
+                    'error_add', 'success_add_topic', 'error_create_topic']) %}
+                    {% if messages %}
+                        <div id="toast-container error_delete_topic" >
+                            {% for message in messages %}
+                                <div class="toast-container error_delete_topic" >
+                                    <span style="color: red; font-size: 14px; margin: 5px 0;">✓</span> {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <script>
+                            window.addEventListener('DOMContentLoaded', () => {
+                                const toasts = document.querySelectorAll('.toast-msg');
+                                toasts.forEach((toast, index) => {
+                                    setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateX(0)'; }, 100 + (index * 100)); // Hiện lên
+                                    setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(50px)'; }, 3000 + (index * 100)); // Bắt đầu ẩn sau 3s
+                                    setTimeout(() => { toast.remove(); }, 3500 + (index * 100)); // Xóa khỏi DOM sau khi ẩn
+                                });
+                            });
+                        </script>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </form>
+    </div>
+</body>
+</html>

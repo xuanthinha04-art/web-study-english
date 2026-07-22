@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Học Flashcard - {{ chude.ten_chude }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='study/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Chủ đề: {{ chude.ten_chude }}</h2>
+        <div id="data-holder"
+            data-words='{{ words | default([]) | tojson | safe }}'>
+        </div>
+        
+        {% if words|length > 0 %}
+            <div class="scene" onclick="flipCard()">
+                <div class="card" id="flashcard">
+                    <div class="card__face card__face--front">
+                        <div class="word-text" id="word-front">Loading...</div>
+                        <div style="font-size: 0.9em; color: #7f8c8d;">(Nhấn để lật)</div>
+                    </div>
+                    <div class="card__face card__face--back">
+                        <div class="meaning-text" id="word-back">Loading...</div>
+                        <div class="example-text" id="word-example"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="prevBtn" onclick="prevCard()">&#8592; Trước</button>
+                <span class="progress" id="progressText">1 / {{ words|length }}</span>
+                <button class="btn" id="nextBtn" onclick="nextCard()">Sau &#8594;</button>
+            </div>
+        {% else %}
+            <p>Chủ đề này chưa có từ vựng nào.</p>
+        {% endif %}
+
+        <a href="{{ url_for('student_chude', chude_id=chude.ma_chude) }}" class="back-link">Quay lại danh sách</a>
+    </div>
+
+    <script>
+    // Chuyển toàn bộ danh sách words từ Python sang JS
+    const dataHolder = document.getElementById('data-holder');
+    const words = JSON.parse(dataHolder.dataset.words || '[]');
+
+    // element thẻ thực tế để lật
+    const card = document.querySelector('.card');
+
+    let currentIndex = 0;
+    const frontText = document.getElementById('word-front');
+    const backText = document.getElementById('word-back');
+    const exampleText = document.getElementById('word-example');
+    const progressText = document.getElementById('progressText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateCard() {
+        if (words.length === 0) return;
+
+        const currentWord = words[currentIndex];
+        card.classList.remove('is-flipped');
+
+        setTimeout(() => {
+            frontText.textContent = currentWord.tu_vung;
+            backText.textContent = currentWord.nghia;
+            exampleText.textContent = currentWord.vi_du ? `"${currentWord.vi_du}"` : "";
+            progressText.textContent = `${currentIndex + 1} / ${words.length}`;
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === words.length - 1;
+        }, 150);
+    }
+
+    function flipCard() {
+        card.classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+        if (currentIndex < words.length - 1) {
+            currentIndex++;
+            updateCard();
+        }
+    }
+
+    function prevCard() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCard();
+        }
+    }
+
+    if (words.length > 0) updateCard();
+</script>
+
+</body>
+</html>
